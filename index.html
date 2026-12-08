@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Дизайн, который не похож на других</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #8468A8; /* фиолетовый фон с картинки */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+            margin: 0;
+        }
+
+        .post-card {
+            max-width: 620px;
+            width: 100%;
+            background: transparent;
+            border-radius: 36px;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            padding: 32px 20px 16px 20px;
+            position: relative;
+        }
+
+        .header h1 {
+            color: #0b0e1e;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .header p {
+            color: #1f1f2e;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .subhead {
+            color: #0b0e1e;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+            opacity: 0.85;
+        }
+
+        .content {
+            padding: 16px 24px 32px 24px;
+        }
+
+        /* Сетка услуг */
+        .service-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .service-tag {
+            background: #ffffff;
+            color: #0b0e1e;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            border: 2px solid #0b0e1e;
+            box-shadow: 3px 3px 0 #0b0e1e;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .service-tag span {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .service-tag:hover {
+            background: #f0f3fe;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 #0b0e1e;
+        }
+
+        /* Блок с коротким призывом вместо длинного текста */
+        .manifesto {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            border: 2px solid rgba(11, 14, 30, 0.15);
+            backdrop-filter: blur(3px);
+            text-align: center;
+        }
+
+        .manifesto p {
+            color: #0b0e1e;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            height: 3px;
+            background: #0b0e1e;
+            width: 100%;
+            margin: 24px 0;
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+
+        .cta-text {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #0b0e1e;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 28px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: 3px solid #0b0e1e;
+            cursor: pointer;
+            flex: 1 0 auto;
+            min-width: 160px;
+            letter-spacing: -0.01em;
+            box-shadow: 4px 4px 0 #0b0e1e;
+            text-transform: uppercase;
+        }
+
+        .btn-telegram {
+            background: #1f1f2e;
+            color: white;
+        }
+
+        .btn-telegram:hover {
+            background: #2d2d44;
+            box-shadow: 6px 6px 0 #0b0e1e;
+            transform: translate(-2px, -2px);
+        }
+
+        .btn-vk {
+            background: #ffffff;
+            color: #0b0e1e;
+        }
+
+        .btn-vk:hover {
+            background: #f6f7fc;
+            box-shadow: 6px 6px 0 #0b0e1e;
+            transform: translate(-2px, -2px);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 14px;
+            color: #0b0e1e;
+            margin-top: 24px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-weight: 700;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        .footer-note .dot {
+            width: 4px;
+            height: 4px;
+            background: #0b0e1e;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 480px) {
+            .post-card {
+                border-radius: 28px;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .header p {
+                font-size: 16px;
+            }
+            .content {
+                padding: 16px 16px 24px 16px;
+            }
+            .service-tag {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .btn {
+                padding: 14px 18px;
+                font-size: 14px;
+                min-width: 140px;
+            }
+            .manifesto {
+                padding: 16px;
+            }
+            .manifesto p {
+                font-size: 16px;
+            }
+            .cta-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="post-card">
+        <div class="header">
+            <h1>Дизайн,</h1>
+            <p>который не похож на других.</p>
+            <div class="subhead">Создаём визуал, который говорит за тебя</div>
+        </div>
+
+        <div class="content">
+            <!-- Сетка услуг -->
+            <div class="service-grid">
+                <div class="service-tag">
+                    <span>🎭</span> Афиши
+                </div>
+                <div class="service-tag">
+                    <span>💌</span> Открытки
+                </div>
+                <div class="service-tag">
+                    <span>🌐</span> Сайты
+                </div>
+                <div class="service-tag">
+                    <span>🖌️</span> Графика
+                </div>
+                <div class="service-tag">
+                    <span>📐</span> Логотипы
+                </div>
+            </div>
+
+            <!-- Короткий призыв вместо удалённого текста -->
+            <div class="manifesto">
+                <p>Загляни в наши соцсети — там больше работ и живое общение</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Кнопки с ссылками -->
+            <div class="cta-text">Оживи свою идею!</div>
+
+            <div class="buttons-row">
+                <a href="https://t.me/+yfbuBFo-XWU0Nzdi" class="btn btn-telegram" target="_blank" rel="noopener noreferrer">
+                    <span style="font-size:20px;">✈️</span> Telegram
+                </a>
+                <a href="https://vk.ru/club244085163?act=s&id=244085163#section=wall" class="btn btn-vk" target="_blank" rel="noopener noreferrer">
+                    <span style="font-size:20px;">🅥</span> ВКонтакте
+                </a>
+            </div>
+
+            <div class="footer-note">
+                <span>Афиши</span>
+                <span class="dot"></span>
+                <span>Открытки</span>
+                <span class="dot"></span>
+                <span>Сайты</span>
+                <span class="dot"></span>
+                <span>и другое</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
